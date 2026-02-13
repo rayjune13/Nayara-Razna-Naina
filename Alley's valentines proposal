@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Valentine Proposal 💘</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(135deg, #ffd1dc, #ff9aa2, #ff6f91);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .card {
+      background: white;
+      padding: 40px;
+      border-radius: 24px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+      text-align: center;
+      max-width: 420px;
+      width: 90%;
+      animation: fadeIn 0.8s ease forwards;
+    }
+
+    h1 {
+      margin-bottom: 10px;
+    }
+
+    p {
+      margin: 12px 0;
+      line-height: 1.5;
+    }
+
+    .buttons {
+      margin-top: 25px;
+      position: relative;
+      height: 70px;
+    }
+
+    button {
+      padding: 12px 22px;
+      font-size: 16px;
+      border-radius: 14px;
+      border: none;
+      cursor: pointer;
+      transition: 0.25s ease;
+      position: absolute;
+    }
+
+    #yesBtn {
+      background-color: #ff4d6d;
+      color: white;
+      left: 28%;
+    }
+
+    #yesBtn:hover {
+      transform: scale(1.1);
+    }
+
+    #noBtn {
+      background-color: white;
+      border: 2px solid #ff4d6d;
+      color: #ff4d6d;
+      left: 55%;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.9); }
+      to { opacity: 1; transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card" id="proposalCard">
+    <h1>HELLO Raninda Nataya Alleyskaa!! 💕</h1>
+    <p>umm actually i have something to ask u...</p>
+    <p><strong>Wanna be my Valentine’s date and hang with me this Sunday the 15th? 💌</strong></p>
+
+    <div class="buttons">
+      <button id="yesBtn">YES PLZ</button>
+      <button id="noBtn">No 🙈</button>
+    </div>
+  </div>
+
+  <div class="card hidden" id="successCard">
+    <h1>HAHAHAHA YAY!!! :D 💖</h1>
+    <p>
+      Hehe honestly aku ga really prepare this properly, but I feel like I had to ask you out to be my Valentine’s date, and aku lowkey miss hanging out with you :3
+    </p>
+    <p><strong>Okay hehe I can’t wait to see you this lusa, see you this Sunday!! :3</strong></p>
+  </div>
+
+  <script>
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    const proposalCard = document.getElementById("proposalCard");
+    const successCard = document.getElementById("successCard");
+
+    yesBtn.addEventListener("click", () => {
+      proposalCard.classList.add("hidden");
+      successCard.classList.remove("hidden");
+    });
+
+    noBtn.addEventListener("mouseenter", () => {
+      const randomX = Math.floor(Math.random() * 250) - 125;
+      const randomY = Math.floor(Math.random() * 150);
+      noBtn.style.transform = `translate(${randomX}px, ${randomY}px)`;
+    });
+  </script>
+
+</body>
+</html>
